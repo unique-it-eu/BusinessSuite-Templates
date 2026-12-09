@@ -114,7 +114,7 @@ export function cardAnswerProblems(a) {
         if (!shortText(b.text) || !httpsUrl(b.url)) p.push(`${at}: text and an https url`);
         break;
       case 'button':
-        if (!shortText(b.text) || typeof b.action !== 'string') p.push(`${at}: text and an action id`);
+        if (!shortText(b.text) || typeof b.action !== 'string' || !/^[a-z][a-zA-Z0-9]{0,39}$/.test(b.action)) p.push(`${at}: text and an action id`);
         break;
       case 'table':
         if (!Array.isArray(b.columns) || b.columns.length > 6 || b.columns.some((c) => !shortText(c))) p.push(`${at}.columns: at most 6 texts`);
