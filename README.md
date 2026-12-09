@@ -48,4 +48,5 @@ the release `catalog-<sequence>`; the suite reads `releases/latest/download/cata
 
 ## Licence
 
-To be decided (see the suite's plan, decision D27). Until then all rights are reserved by Unique IT e.U.
+The code (`tools/`, `sdk/`, `examples/`, `fixtures/`) is licensed under the [MIT licence](LICENSE); the items' content
+and the protocol and catalog documents under [CC BY 4.0](LICENSE-CONTENT.md).
