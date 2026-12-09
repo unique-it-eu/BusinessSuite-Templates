@@ -1,0 +1,13 @@
+{
+  "id": "pages.incident-review",
+  "type": "template",
+  "version": "1.0.0",
+  "name": { "en": "Incident review", "de": "Störungsanalyse" },
+  "summary": { "en": "A blameless review of an outage: timeline, impact, causes and follow-ups", "de": "Die Analyse einer Störung ohne Schuldzuweisung: Ablauf, Auswirkung, Ursachen und Maßnahmen" },
+  "category": "operations",
+  "publisher": { "name": "Unique IT" },
+  "icon": "icon.svg",
+  "requires": { "modules": ["pages"] },
+  "changes": { "1.0.0": { "en": "First version", "de": "Erste Version" } },
+  "template": { "target": "pages.page", "content": "content.json" }
+}

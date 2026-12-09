@@ -1,0 +1,273 @@
+{
+ "icon": "🚨",
+ "blocks": {
+  "en": [
+   {
+    "uid": "h-summary",
+    "type": "heading2",
+    "content": {
+     "text": [
+      {
+       "text": "Summary"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "p-summary",
+    "type": "paragraph",
+    "content": {
+     "text": [
+      {
+       "text": "What happened, in two sentences."
+      }
+     ]
+    }
+   },
+   {
+    "uid": "h-impact",
+    "type": "heading2",
+    "content": {
+     "text": [
+      {
+       "text": "Impact"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "p-impact",
+    "type": "paragraph",
+    "content": {
+     "text": [
+      {
+       "text": "Who was affected, how long, and what it cost."
+      }
+     ]
+    }
+   },
+   {
+    "uid": "h-timeline",
+    "type": "heading2",
+    "content": {
+     "text": [
+      {
+       "text": "Timeline"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "b-t1",
+    "type": "bulletItem",
+    "content": {
+     "text": [
+      {
+       "text": "Detected:"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "b-t2",
+    "type": "bulletItem",
+    "content": {
+     "text": [
+      {
+       "text": "Mitigated:"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "b-t3",
+    "type": "bulletItem",
+    "content": {
+     "text": [
+      {
+       "text": "Resolved:"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "h-causes",
+    "type": "heading2",
+    "content": {
+     "text": [
+      {
+       "text": "Causes"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "p-causes",
+    "type": "paragraph",
+    "content": {
+     "text": [
+      {
+       "text": "What made it possible – systems and processes, never people."
+      }
+     ]
+    }
+   },
+   {
+    "uid": "h-actions",
+    "type": "heading2",
+    "content": {
+     "text": [
+      {
+       "text": "Follow-ups"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "b-a1",
+    "type": "bulletItem",
+    "content": {
+     "text": [
+      {
+       "text": "Task, owner, due day"
+      }
+     ]
+    }
+   }
+  ],
+  "de": [
+   {
+    "uid": "h-summary",
+    "type": "heading2",
+    "content": {
+     "text": [
+      {
+       "text": "Zusammenfassung"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "p-summary",
+    "type": "paragraph",
+    "content": {
+     "text": [
+      {
+       "text": "Was ist passiert, in zwei Sätzen."
+      }
+     ]
+    }
+   },
+   {
+    "uid": "h-impact",
+    "type": "heading2",
+    "content": {
+     "text": [
+      {
+       "text": "Auswirkung"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "p-impact",
+    "type": "paragraph",
+    "content": {
+     "text": [
+      {
+       "text": "Wer war betroffen, wie lange, und was hat es gekostet."
+      }
+     ]
+    }
+   },
+   {
+    "uid": "h-timeline",
+    "type": "heading2",
+    "content": {
+     "text": [
+      {
+       "text": "Ablauf"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "b-t1",
+    "type": "bulletItem",
+    "content": {
+     "text": [
+      {
+       "text": "Erkannt:"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "b-t2",
+    "type": "bulletItem",
+    "content": {
+     "text": [
+      {
+       "text": "Eingedämmt:"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "b-t3",
+    "type": "bulletItem",
+    "content": {
+     "text": [
+      {
+       "text": "Behoben:"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "h-causes",
+    "type": "heading2",
+    "content": {
+     "text": [
+      {
+       "text": "Ursachen"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "p-causes",
+    "type": "paragraph",
+    "content": {
+     "text": [
+      {
+       "text": "Was es möglich gemacht hat – Systeme und Abläufe, nie Personen."
+      }
+     ]
+    }
+   },
+   {
+    "uid": "h-actions",
+    "type": "heading2",
+    "content": {
+     "text": [
+      {
+       "text": "Maßnahmen"
+      }
+     ]
+    }
+   },
+   {
+    "uid": "b-a1",
+    "type": "bulletItem",
+    "content": {
+     "text": [
+      {
+       "text": "Aufgabe, Verantwortliche, Termin"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

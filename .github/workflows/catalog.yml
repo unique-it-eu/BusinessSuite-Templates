@@ -1,0 +1,46 @@
+# Validates the items, runs the tests and – with "publish" – builds, signs and publishes the catalog as a release
+# (CATALOG.md §5–§7). Started by hand, like the suite's other workflows.
+name: catalog
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Build, sign and publish the catalog as the latest release
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run validate
+      - name: Build and sign
+        if: inputs.publish
+        env:
+          CATALOG_KEY_ID: ${{ vars.CATALOG_KEY_ID }}
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+          CATALOG_PUBLIC_KEY: ${{ vars.CATALOG_PUBLIC_KEY }}
+        run: |
+          test -n "$CATALOG_SIGNING_KEY" || { echo "the secret CATALOG_SIGNING_KEY is missing"; exit 1; }
+          test -n "$CATALOG_PUBLIC_KEY" || { echo "the variable CATALOG_PUBLIC_KEY is missing"; exit 1; }
+          npm run build
+          npm run sign
+      - name: Publish
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          seq=$(node -p "require('./dist/catalog.json').sequence")
+          cd dist
+          gh release create "catalog-$seq" --title "Catalog $seq" --latest \
+            --notes "Signed catalog of $(node -p "require('./catalog.json').items.length") items." \
+            *.json catalog.json.sig

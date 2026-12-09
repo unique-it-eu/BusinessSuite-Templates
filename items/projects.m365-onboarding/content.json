@@ -1,0 +1,320 @@
+{
+ "en": {
+  "sections": [
+   {
+    "name": "Preparation"
+   },
+   {
+    "name": "Set-up"
+   },
+   {
+    "name": "Hand-over",
+    "completes": true
+   }
+  ],
+  "tasks": [
+   {
+    "ref": "kickoff",
+    "section": "Preparation",
+    "title": "Kick-off with the customer",
+    "durationDays": 0.5,
+    "isMilestone": false,
+    "estimateMinutes": 120,
+    "dependsOn": []
+   },
+   {
+    "ref": "inventory",
+    "section": "Preparation",
+    "title": "Inventory of users, mailboxes and devices",
+    "durationDays": 2,
+    "isMilestone": false,
+    "estimateMinutes": 480,
+    "dependsOn": [
+     {
+      "ref": "kickoff"
+     }
+    ]
+   },
+   {
+    "ref": "domains",
+    "section": "Preparation",
+    "title": "Verify the domains and plan DNS",
+    "durationDays": 1,
+    "isMilestone": false,
+    "estimateMinutes": 180,
+    "dependsOn": [
+     {
+      "ref": "inventory"
+     }
+    ]
+   },
+   {
+    "ref": "tenant",
+    "section": "Set-up",
+    "title": "Set up the tenant and the admin accounts",
+    "durationDays": 1,
+    "isMilestone": false,
+    "estimateMinutes": 240,
+    "dependsOn": [
+     {
+      "ref": "domains"
+     }
+    ]
+   },
+   {
+    "ref": "security",
+    "section": "Set-up",
+    "title": "Security defaults, MFA and conditional access",
+    "durationDays": 2,
+    "isMilestone": false,
+    "estimateMinutes": 600,
+    "dependsOn": [
+     {
+      "ref": "tenant"
+     }
+    ]
+   },
+   {
+    "ref": "licences",
+    "section": "Set-up",
+    "title": "Assign the licences",
+    "durationDays": 0.5,
+    "isMilestone": false,
+    "estimateMinutes": 60,
+    "dependsOn": [
+     {
+      "ref": "tenant"
+     }
+    ]
+   },
+   {
+    "ref": "migrate",
+    "section": "Set-up",
+    "title": "Migrate mailboxes and files",
+    "durationDays": 5,
+    "isMilestone": false,
+    "estimateMinutes": 1800,
+    "dependsOn": [
+     {
+      "ref": "security"
+     },
+     {
+      "ref": "licences"
+     }
+    ]
+   },
+   {
+    "ref": "devices",
+    "section": "Set-up",
+    "title": "Enrol the devices (Intune)",
+    "durationDays": 3,
+    "isMilestone": false,
+    "estimateMinutes": 900,
+    "dependsOn": [
+     {
+      "ref": "security"
+     }
+    ]
+   },
+   {
+    "ref": "training",
+    "section": "Hand-over",
+    "title": "Train the users",
+    "durationDays": 1,
+    "isMilestone": false,
+    "estimateMinutes": 240,
+    "dependsOn": [
+     {
+      "ref": "migrate"
+     }
+    ]
+   },
+   {
+    "ref": "handover",
+    "section": "Hand-over",
+    "title": "Hand over the documentation",
+    "durationDays": 0.5,
+    "isMilestone": false,
+    "estimateMinutes": 120,
+    "dependsOn": [
+     {
+      "ref": "training"
+     },
+     {
+      "ref": "devices"
+     }
+    ]
+   },
+   {
+    "ref": "live",
+    "section": "Hand-over",
+    "title": "Go-live",
+    "isMilestone": true,
+    "dependsOn": [
+     {
+      "ref": "handover"
+     }
+    ]
+   }
+  ]
+ },
+ "de": {
+  "sections": [
+   {
+    "name": "Vorbereitung"
+   },
+   {
+    "name": "Einrichtung"
+   },
+   {
+    "name": "Übergabe",
+    "completes": true
+   }
+  ],
+  "tasks": [
+   {
+    "ref": "kickoff",
+    "section": "Vorbereitung",
+    "title": "Kick-off mit dem Kunden",
+    "durationDays": 0.5,
+    "isMilestone": false,
+    "estimateMinutes": 120,
+    "dependsOn": []
+   },
+   {
+    "ref": "inventory",
+    "section": "Vorbereitung",
+    "title": "Bestandsaufnahme von Benutzern, Postfächern und Geräten",
+    "durationDays": 2,
+    "isMilestone": false,
+    "estimateMinutes": 480,
+    "dependsOn": [
+     {
+      "ref": "kickoff"
+     }
+    ]
+   },
+   {
+    "ref": "domains",
+    "section": "Vorbereitung",
+    "title": "Domains bestätigen und DNS planen",
+    "durationDays": 1,
+    "isMilestone": false,
+    "estimateMinutes": 180,
+    "dependsOn": [
+     {
+      "ref": "inventory"
+     }
+    ]
+   },
+   {
+    "ref": "tenant",
+    "section": "Einrichtung",
+    "title": "Tenant und Admin-Konten einrichten",
+    "durationDays": 1,
+    "isMilestone": false,
+    "estimateMinutes": 240,
+    "dependsOn": [
+     {
+      "ref": "domains"
+     }
+    ]
+   },
+   {
+    "ref": "security",
+    "section": "Einrichtung",
+    "title": "Sicherheitsstandards, MFA und bedingter Zugriff",
+    "durationDays": 2,
+    "isMilestone": false,
+    "estimateMinutes": 600,
+    "dependsOn": [
+     {
+      "ref": "tenant"
+     }
+    ]
+   },
+   {
+    "ref": "licences",
+    "section": "Einrichtung",
+    "title": "Lizenzen zuweisen",
+    "durationDays": 0.5,
+    "isMilestone": false,
+    "estimateMinutes": 60,
+    "dependsOn": [
+     {
+      "ref": "tenant"
+     }
+    ]
+   },
+   {
+    "ref": "migrate",
+    "section": "Einrichtung",
+    "title": "Postfächer und Dateien migrieren",
+    "durationDays": 5,
+    "isMilestone": false,
+    "estimateMinutes": 1800,
+    "dependsOn": [
+     {
+      "ref": "security"
+     },
+     {
+      "ref": "licences"
+     }
+    ]
+   },
+   {
+    "ref": "devices",
+    "section": "Einrichtung",
+    "title": "Geräte registrieren (Intune)",
+    "durationDays": 3,
+    "isMilestone": false,
+    "estimateMinutes": 900,
+    "dependsOn": [
+     {
+      "ref": "security"
+     }
+    ]
+   },
+   {
+    "ref": "training",
+    "section": "Übergabe",
+    "title": "Benutzer schulen",
+    "durationDays": 1,
+    "isMilestone": false,
+    "estimateMinutes": 240,
+    "dependsOn": [
+     {
+      "ref": "migrate"
+     }
+    ]
+   },
+   {
+    "ref": "handover",
+    "section": "Übergabe",
+    "title": "Dokumentation übergeben",
+    "durationDays": 0.5,
+    "isMilestone": false,
+    "estimateMinutes": 120,
+    "dependsOn": [
+     {
+      "ref": "training"
+     },
+     {
+      "ref": "devices"
+     }
+    ]
+   },
+   {
+    "ref": "live",
+    "section": "Übergabe",
+    "title": "Go-live",
+    "isMilestone": true,
+    "dependsOn": [
+     {
+      "ref": "handover"
+     }
+    ]
+   }
+  ]
+ }
+}

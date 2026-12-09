@@ -1,0 +1,12 @@
+{
+  "id": "mail.design-plain",
+  "type": "template",
+  "version": "1.0.0",
+  "name": { "en": "Plain mail design", "de": "Schlichtes Mail-Design" },
+  "summary": { "en": "A white, quiet e-mail design without a coloured band", "de": "Ein weißes, ruhiges E-Mail-Design ohne farbiges Band" },
+  "category": "communication",
+  "publisher": { "name": "Unique IT" },
+  "icon": "icon.svg",
+  "changes": { "1.0.0": { "en": "First version", "de": "Erste Version" } },
+  "template": { "target": "mail.design", "content": "content.json" }
+}
