@@ -58,6 +58,12 @@ Put a TLS proxy in front; the suite calls plugins over https only. `GET /health`
 installation's settings choose the NinjaOne instance, enter the app's client ID and secret, map the organizations to
 customers and choose what happens with new devices.
 
+A workspace that used the suite's built-in NinjaOne integration sees *Move to the plugin* under *Marketplace →
+Installed* instead: the instance, the client ID, the mapped organizations and the record mode are taken over, the
+secret is entered again. The suite hands the plugin the time already posted to NinjaOne once (`data.import` of
+`install`), so it is shown on the entries and never imported back; the devices keep their documented systems. Each
+member connects their NinjaOne account once more.
+
 ## Security
 
 - Every SXP request is checked with the installation's signing secret (`sdk/sxp.mjs`); the plugin acts only through
@@ -78,5 +84,5 @@ node --test --experimental-test-coverage plugins/ninjaone/test/*.test.mjs  # wit
 
 `src/ninja.mjs` is NinjaOne's API, `src/devices.mjs` turns devices into the suite's hosts, `src/plugin.mjs` the SXP
 handler, the runs and the sign-in, `src/store.mjs` the state, `src/seal.mjs` the sealing. The catalog item is
-[`item.json`](item.json); it replaces `items/integrations.ninjaone` (today the built-in integration) when the suite can
-move existing connections to the plugin.
+[`items/integrations.ninjaone`](../../items/integrations.ninjaone/item.json) (version 2.0.0; 1.0.0 was the suite's
+built-in integration, which an admin moves to this plugin with *Move to the plugin*).

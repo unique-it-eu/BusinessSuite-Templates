@@ -6,9 +6,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openStore } from '../src/store.mjs';
 import { sealKey } from '../src/seal.mjs';
-import { ninjaPlugin, appOf, mappingOf, htmlPage } from '../src/plugin.mjs';
+import { ninjaPlugin, appOf, mappingOf, htmlPage, movedPostings, MAX_MOVED_POSTINGS } from '../src/plugin.mjs';
 import { validateItem } from '../../../tools/catalog.mjs';
-import { both, fakeNinja, fakeSuite, install, NOW, send, SETTINGS } from './fakes.mjs';
+import { both, fakeNinja, fakeSuite, install, NOW, SECRET, send, SETTINGS, SUITE } from './fakes.mjs';
 
 const KEY = sealKey('k'.repeat(32));
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -35,7 +35,7 @@ async function connect(env) {
 test('the item of the plugin is a valid catalog item of version 2.0.0', () => {
   const r = validateItem('integrations.ninjaone', (name) => {
     try {
-      return fs.readFileSync(path.join(here, '..', name), 'utf8');
+      return fs.readFileSync(path.join(here, '..', '..', '..', 'items', 'integrations.ninjaone', name), 'utf8');
     } catch {
       return null;
     }
@@ -317,6 +317,38 @@ test('importing time: the member’s own log entries with time, once, as the mem
   const other = await action(env.plugin.handler, 'connect', { user: { id: '4' } });
   await env.plugin.finishSignIn({ state: new URL(other.body.open).searchParams.get('state'), code: 'good-code' });
   assert.match((await importTime('1042', { id: '4' })).body.message, /no technician/);
+});
+
+test('a move from the built-in integration: its postings are taken over once, shown and never imported again', async () => {
+  const env = setup();
+  const moved = [
+    ['55', 3, 1042, 1800, 900, 'posted', '2026-12-09T10:31:00.000Z'],
+    ['61', '3', 1042, 360, 902, 'imported', '2026-12-09T12:01:00.000Z'],
+    ['bad', 3, 1042, 60, null, 'posted', '2026-12-09T12:01:00.000Z'],
+    ['62', 3, 0, 60, null, 'posted', '2026-12-09T12:01:00.000Z'],
+    ['63', 3, 1042, 60, null, 'other', '2026-12-09T12:01:00.000Z'],
+    ['64', 3, 1042, 60, -1, 'posted', '2026-12-09T12:01:00.000Z'],
+    ['65', 3, 1042, 60, null, 'posted', 'yesterday'],
+    'not a row',
+  ];
+  const res = await send(env.plugin.handler, 'install', { apiBase: SUITE, secret: SECRET, token: 'sxp_token', scopes: [], settings: SETTINGS, lang: 'en', import: { postings: moved } });
+  assert.equal(res.status, 200);
+  assert.deepEqual(env.store.openPostings('inst-1', '3', 1042), []);
+  assert.equal(env.store.posting('inst-1', '55').log_entry_id, 900);
+  assert.equal(env.store.posting('inst-1', '61').origin, 'imported');
+  assert.equal(env.store.posting('inst-1', '64'), null);
+  assert.deepEqual([...env.store.knownLogEntries('inst-1')].sort(), [900, 902]);
+  // the card shows the posting; it is not posted twice; the log entries are not imported again
+  const c = (await card(env.plugin.handler, 'entry', { entity: { type: 'timeEntry', id: '55' } })).body;
+  assert.equal(c.blocks[0].items[0].value, '#1042');
+  await connect(env);
+  assert.match((await action(env.plugin.handler, 'postTime', { placement: 'time.entry', entity: { id: '55' }, input: { ticket: '1042' } })).body.message, /posted to NinjaOne ticket #1042 already/);
+  assert.match((await action(env.plugin.handler, 'importTime', { input: { ticket: '1042' } })).body.message, /no time of yours/);
+  // a second taking over adds nothing; the limits hold
+  assert.equal(env.store.adoptPostings('inst-1', movedPostings({ postings: moved })), 0);
+  assert.deepEqual(movedPostings(null), []);
+  assert.deepEqual(movedPostings({ postings: 'x' }), []);
+  assert.equal(movedPostings({ postings: Array.from({ length: MAX_MOVED_POSTINGS + 5 }, (_, i) => [String(i + 1), 3, 1, 1, null, 'posted', '2026-12-09T12:01:00.000Z']) }).length, MAX_MOVED_POSTINGS);
 });
 
 test('an import the suite refuses frees the log entry for the next try; no project without a single open one', async () => {

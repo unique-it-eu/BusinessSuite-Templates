@@ -1,13 +1,73 @@
 {
   "id": "integrations.ninjaone",
-  "type": "integration",
-  "version": "1.0.0",
+  "type": "plugin",
+  "version": "2.0.0",
   "name": { "en": "NinjaOne", "de": "NinjaOne" },
-  "summary": { "en": "Devices of NinjaOne in the IT documentation and on tickets", "de": "Geräte aus NinjaOne in der IT-Dokumentation und an Tickets" },
-  "description": { "en": "Built into the suite. Installing it switches the NinjaOne integration on and opens its connection.", "de": "In die Suite eingebaut. Die Installation schaltet die NinjaOne-Integration ein und öffnet ihre Verbindung." },
+  "summary": { "en": "Devices of NinjaOne in the IT documentation and on tickets, time posted to NinjaOne tickets", "de": "Geräte aus NinjaOne in der IT-Dokumentation und an Tickets, Zeit auf NinjaOne-Tickets buchen" },
+  "description": {
+    "en": "Run the plugin from plugins/ninjaone of this repository (a container) and enter its address on install. It imports the devices of the NinjaOne organizations you map to customers into the IT documentation every day, shows their devices on customers, tickets and records, and lets each member post time to NinjaOne tickets and import their time from them with their own NinjaOne sign-in.",
+    "de": "Das Plugin aus plugins/ninjaone dieses Repositorys betreiben (ein Container) und seine Adresse bei der Installation eingeben. Es übernimmt täglich die Geräte der NinjaOne-Organisationen, die Sie Kunden zuordnen, in die IT-Dokumentation, zeigt ihre Geräte bei Kunden, Tickets und Einträgen und lässt jedes Mitglied mit seiner eigenen NinjaOne-Anmeldung Zeit auf NinjaOne-Tickets buchen und seine Zeit von dort importieren."
+  },
   "category": "integrations",
   "publisher": { "name": "Unique IT" },
   "icon": "icon.svg",
-  "changes": { "1.0.0": { "en": "First version", "de": "Erste Version" } },
-  "integration": { "builtin": "ninjaone" }
+  "requires": { "modules": [] },
+  "changes": {
+    "1.0.0": { "en": "First version", "de": "Erste Version" },
+    "2.0.0": { "en": "NinjaOne is a plugin of its own: run its container and move the built-in integration to it", "de": "NinjaOne ist ein eigenes Plugin: seinen Container betreiben und die eingebaute Integration darauf umziehen" }
+  },
+  "plugin": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": ["customers:read", "tickets:read", "time:write", "docs:write", "members:read"],
+    "events": [],
+    "actions": [
+      { "id": "sync", "label": { "en": "Sync NinjaOne devices", "de": "NinjaOne-Geräte abgleichen" }, "placement": "workspace" },
+      { "id": "connect", "label": { "en": "Connect NinjaOne", "de": "NinjaOne verbinden" }, "placement": "workspace" },
+      {
+        "id": "disconnect", "label": { "en": "Disconnect NinjaOne", "de": "NinjaOne trennen" }, "placement": "workspace",
+        "confirm": { "en": "Disconnect your NinjaOne account from the suite?", "de": "Ihr NinjaOne-Konto von der Suite trennen?" }
+      },
+      {
+        "id": "importTime", "label": { "en": "Import time from NinjaOne", "de": "Zeit aus NinjaOne importieren" }, "placement": "workspace",
+        "fields": [{ "key": "ticket", "type": "text", "label": { "en": "NinjaOne ticket number", "de": "NinjaOne-Ticketnummer" }, "required": true }]
+      },
+      {
+        "id": "postTime", "label": { "en": "Post to NinjaOne", "de": "Auf NinjaOne buchen" }, "placement": "time.entry",
+        "fields": [{ "key": "ticket", "type": "text", "label": { "en": "NinjaOne ticket number", "de": "NinjaOne-Ticketnummer" }, "required": true }]
+      }
+    ],
+    "cards": [
+      { "id": "status", "title": { "en": "NinjaOne", "de": "NinjaOne" }, "placement": "workspace" },
+      { "id": "customerDevices", "title": { "en": "NinjaOne devices", "de": "NinjaOne-Geräte" }, "placement": "customers.customer" },
+      { "id": "ticketDevices", "title": { "en": "NinjaOne devices", "de": "NinjaOne-Geräte" }, "placement": "tickets.ticket" },
+      { "id": "device", "title": { "en": "NinjaOne device", "de": "NinjaOne-Gerät" }, "placement": "docs.record" },
+      { "id": "entry", "title": { "en": "NinjaOne", "de": "NinjaOne" }, "placement": "time.entry" }
+    ],
+    "settings": [
+      {
+        "key": "instance", "type": "select", "required": true, "label": { "en": "NinjaOne instance", "de": "NinjaOne-Instanz" },
+        "options": [
+          { "value": "app", "label": { "en": "United States (app)", "de": "USA (app)" } },
+          { "value": "us2", "label": { "en": "United States 2 (us2)", "de": "USA 2 (us2)" } },
+          { "value": "eu", "label": { "en": "Europe (eu)", "de": "Europa (eu)" } },
+          { "value": "ca", "label": { "en": "Canada (ca)", "de": "Kanada (ca)" } },
+          { "value": "oc", "label": { "en": "Oceania (oc)", "de": "Ozeanien (oc)" } }
+        ]
+      },
+      { "key": "clientId", "type": "text", "required": true, "label": { "en": "Client ID of the NinjaOne app", "de": "Client-ID der NinjaOne-App" } },
+      { "key": "clientSecret", "type": "secret", "required": true, "label": { "en": "Client secret of the NinjaOne app", "de": "Client-Secret der NinjaOne-App" } },
+      { "key": "organizations", "type": "mapping", "target": "customers", "label": { "en": "Organizations and customers", "de": "Organisationen und Kunden" } },
+      {
+        "key": "recordMode", "type": "select", "required": true, "label": { "en": "New devices", "de": "Neue Geräte" },
+        "options": [
+          { "value": "inbox", "label": { "en": "Wait in the inbox", "de": "Im Eingang warten" } },
+          { "value": "update", "label": { "en": "Update matching systems", "de": "Passende Systeme aktualisieren" } },
+          { "value": "create", "label": { "en": "Create systems", "de": "Systeme anlegen" } }
+        ]
+      },
+      { "key": "importSoftware", "type": "boolean", "label": { "en": "Import the software", "de": "Software übernehmen" } },
+      { "key": "postDescription", "type": "boolean", "label": { "en": "Send the description with posted time", "de": "Beschreibung mit gebuchter Zeit senden" } }
+    ]
+  }
 }
