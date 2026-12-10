@@ -88,6 +88,7 @@ test('the handler installs, verifies, deduplicates and answers', async () => {
     onAction: (m) => (m.data.action === 'bad' ? { tone: 'red' } : m.data.action === 'none' ? undefined : { message: 'hi' }),
     onCard: (m) => (m.data.card === 'bad' ? { blocks: 'x' } : m.data.card === 'none' ? undefined : { blocks: [{ type: 'text', text: 'hi' }] }),
     onPing: (m) => { if (m.data.fail) throw new Error('down'); },
+    onOptions: (m) => (m.data.setting === 'bad' ? { items: [{ value: '', label: 'x' }] } : m.data.setting === 'none' ? undefined : { items: [{ value: '1', label: 'One' }] }),
   });
   const install = message('install', { apiBase: 'https://suite.example', secret: SECRET, token: 'sxp_t', scopes: ['customers:read'], settings: {} }, 'd-0');
   assert.equal((await handler({ headers: {}, body: Buffer.from('{') })).status, 400);
@@ -113,6 +114,10 @@ test('the handler installs, verifies, deduplicates and answers', async () => {
   assert.equal(JSON.parse(card.body).blocks[0].text, 'hi');
   assert.equal((await handler(signed(message('card', { card: 'bad' }, 'd-6'), { id: 'd-6' }))).status, 500);
   assert.deepEqual(JSON.parse((await handler(signed(message('card', { card: 'none' }, 'd-6b'), { id: 'd-6b' }))).body), { blocks: [] });
+  const options = await handler(signed(message('options', { setting: 'orgs' }, 'd-6c'), { id: 'd-6c' }));
+  assert.deepEqual(JSON.parse(options.body), { items: [{ value: '1', label: 'One' }] });
+  assert.equal((await handler(signed(message('options', { setting: 'bad' }, 'd-6d'), { id: 'd-6d' }))).status, 500);
+  assert.deepEqual(JSON.parse((await handler(signed(message('options', { setting: 'none' }, 'd-6e'), { id: 'd-6e' }))).body), { items: [] });
   const fail = await handler(signed(message('ping', { fail: true }, 'd-7'), { id: 'd-7' }));
   assert.deepEqual([fail.status, JSON.parse(fail.body).error], [500, 'down']);
   assert.equal((await handler(signed(message('ping', {}, 'd-7'), { id: 'd-7' }))).status, 200);
