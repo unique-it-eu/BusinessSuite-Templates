@@ -465,6 +465,345 @@
     "hosting": "publisher",
     "endpoint": "https://plugin.example.com/sxp"
    }
+  },
+  {
+   "name": "mapping to customers",
+   "valid": true,
+   "manifest": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": [
+     "customers:read"
+    ],
+    "settings": [
+     {
+      "key": "organizations",
+      "type": "mapping",
+      "label": {
+       "en": "Organizations",
+       "de": "Organisationen"
+      },
+      "target": "customers"
+     }
+    ]
+   }
+  },
+  {
+   "name": "mapping without a target",
+   "valid": false,
+   "manifest": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": [
+     "customers:read"
+    ],
+    "settings": [
+     {
+      "key": "organizations",
+      "type": "mapping",
+      "label": {
+       "en": "Organizations",
+       "de": "Organisationen"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "required mapping",
+   "valid": false,
+   "manifest": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": [
+     "customers:read"
+    ],
+    "settings": [
+     {
+      "key": "organizations",
+      "type": "mapping",
+      "label": {
+       "en": "Organizations",
+       "de": "Organisationen"
+      },
+      "target": "customers",
+      "required": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "mapping to an unknown target",
+   "valid": false,
+   "manifest": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": [
+     "customers:read"
+    ],
+    "settings": [
+     {
+      "key": "organizations",
+      "type": "mapping",
+      "label": {
+       "en": "Organizations",
+       "de": "Organisationen"
+      },
+      "target": "tickets"
+     }
+    ]
+   }
+  },
+  {
+   "name": "target on a text setting",
+   "valid": false,
+   "manifest": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": [
+     "customers:read"
+    ],
+    "settings": [
+     {
+      "key": "name",
+      "type": "text",
+      "label": {
+       "en": "Name",
+       "de": "Name"
+      },
+      "target": "customers"
+     }
+    ]
+   }
+  },
+  {
+   "name": "action with fields",
+   "valid": true,
+   "manifest": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": [
+     "customers:read"
+    ],
+    "actions": [
+     {
+      "id": "post",
+      "label": {
+       "en": "Post",
+       "de": "Buchen"
+      },
+      "placement": "time.entry",
+      "fields": [
+       {
+        "key": "ticket",
+        "type": "number",
+        "label": {
+         "en": "Ticket number",
+         "de": "Ticketnummer"
+        },
+        "required": true
+       },
+       {
+        "key": "note",
+        "type": "text",
+        "label": {
+         "en": "Note",
+         "de": "Notiz"
+        }
+       },
+       {
+        "key": "kind",
+        "type": "select",
+        "label": {
+         "en": "Kind",
+         "de": "Art"
+        },
+        "options": [
+         {
+          "value": "remote",
+          "label": {
+           "en": "Remote",
+           "de": "Remote"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "select field without options",
+   "valid": false,
+   "manifest": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": [
+     "customers:read"
+    ],
+    "actions": [
+     {
+      "id": "post",
+      "label": {
+       "en": "Post",
+       "de": "Buchen"
+      },
+      "placement": "workspace",
+      "fields": [
+       {
+        "key": "kind",
+        "type": "select",
+        "label": {
+         "en": "Kind",
+         "de": "Art"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "field twice",
+   "valid": false,
+   "manifest": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": [
+     "customers:read"
+    ],
+    "actions": [
+     {
+      "id": "post",
+      "label": {
+       "en": "Post",
+       "de": "Buchen"
+      },
+      "placement": "workspace",
+      "fields": [
+       {
+        "key": "a",
+        "type": "text",
+        "label": {
+         "en": "A",
+         "de": "A"
+        }
+       },
+       {
+        "key": "a",
+        "type": "text",
+        "label": {
+         "en": "A",
+         "de": "A"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "six fields",
+   "valid": false,
+   "manifest": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": [
+     "customers:read"
+    ],
+    "actions": [
+     {
+      "id": "post",
+      "label": {
+       "en": "Post",
+       "de": "Buchen"
+      },
+      "placement": "workspace",
+      "fields": [
+       {
+        "key": "f0",
+        "type": "text",
+        "label": {
+         "en": "F",
+         "de": "F"
+        }
+       },
+       {
+        "key": "f1",
+        "type": "text",
+        "label": {
+         "en": "F",
+         "de": "F"
+        }
+       },
+       {
+        "key": "f2",
+        "type": "text",
+        "label": {
+         "en": "F",
+         "de": "F"
+        }
+       },
+       {
+        "key": "f3",
+        "type": "text",
+        "label": {
+         "en": "F",
+         "de": "F"
+        }
+       },
+       {
+        "key": "f4",
+        "type": "text",
+        "label": {
+         "en": "F",
+         "de": "F"
+        }
+       },
+       {
+        "key": "f5",
+        "type": "text",
+        "label": {
+         "en": "F",
+         "de": "F"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown field type",
+   "valid": false,
+   "manifest": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": [
+     "customers:read"
+    ],
+    "actions": [
+     {
+      "id": "post",
+      "label": {
+       "en": "Post",
+       "de": "Buchen"
+      },
+      "placement": "workspace",
+      "fields": [
+       {
+        "key": "a",
+        "type": "date",
+        "label": {
+         "en": "A",
+         "de": "A"
+        }
+       }
+      ]
+     }
+    ]
+   }
   }
  ],
  "actionAnswers": [
@@ -1144,5 +1483,192 @@
     ]
    }
   }
- ]
+ ],
+ "optionsAnswers": [
+  {
+   "name": "items",
+   "valid": true,
+   "answer": {
+    "items": [
+     {
+      "value": "12",
+      "label": "Muster AG"
+     },
+     {
+      "value": "13",
+      "label": "Beispiel GmbH"
+     }
+    ]
+   },
+   "items": 2
+  },
+  {
+   "name": "empty",
+   "valid": true,
+   "answer": {
+    "items": []
+   },
+   "items": 0
+  },
+  {
+   "name": "a value twice keeps the first",
+   "valid": true,
+   "answer": {
+    "items": [
+     {
+      "value": "1",
+      "label": "A"
+     },
+     {
+      "value": "1",
+      "label": "B"
+     }
+    ]
+   },
+   "items": 1
+  },
+  {
+   "name": "no items",
+   "valid": false,
+   "answer": {}
+  },
+  {
+   "name": "empty value",
+   "valid": false,
+   "answer": {
+    "items": [
+     {
+      "value": "",
+      "label": "A"
+     }
+    ]
+   }
+  },
+  {
+   "name": "too long a label",
+   "valid": false,
+   "answer": {
+    "items": [
+     {
+      "value": "1",
+      "label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+     }
+    ]
+   }
+  },
+  {
+   "name": "not an object",
+   "valid": false,
+   "answer": "items"
+  }
+ ],
+ "actionInputs": {
+  "fields": [
+   {
+    "key": "ticket",
+    "type": "number",
+    "label": {
+     "en": "Ticket",
+     "de": "Ticket"
+    },
+    "required": true
+   },
+   {
+    "key": "note",
+    "type": "text",
+    "label": {
+     "en": "Note",
+     "de": "Notiz"
+    }
+   },
+   {
+    "key": "kind",
+    "type": "select",
+    "label": {
+     "en": "Kind",
+     "de": "Art"
+    },
+    "options": [
+     {
+      "value": "remote",
+      "label": {
+       "en": "Remote",
+       "de": "Remote"
+      }
+     }
+    ]
+   }
+  ],
+  "cases": [
+   {
+    "name": "number as text, note trimmed",
+    "input": {
+     "ticket": "481",
+     "note": " done "
+    },
+    "valid": true,
+    "read": {
+     "ticket": 481,
+     "note": "done"
+    }
+   },
+   {
+    "name": "number and option",
+    "input": {
+     "ticket": 7,
+     "kind": "remote"
+    },
+    "valid": true,
+    "read": {
+     "ticket": 7,
+     "kind": "remote"
+    }
+   },
+   {
+    "name": "unknown keys are left out",
+    "input": {
+     "ticket": 1,
+     "other": "x"
+    },
+    "valid": true,
+    "read": {
+     "ticket": 1
+    }
+   },
+   {
+    "name": "required missing",
+    "input": {
+     "note": "x"
+    },
+    "valid": false,
+    "bad": "ticket"
+   },
+   {
+    "name": "not a number",
+    "input": {
+     "ticket": "48a"
+    },
+    "valid": false,
+    "bad": "ticket"
+   },
+   {
+    "name": "unknown option",
+    "input": {
+     "ticket": 1,
+     "kind": "onsite"
+    },
+    "valid": false,
+    "bad": "kind"
+   },
+   {
+    "name": "text too long",
+    "input": {
+     "ticket": 1,
+     "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "valid": false,
+    "bad": "note"
+   }
+  ]
+ }
 }

@@ -34,15 +34,32 @@ A plugin is described by the `plugin` object of its item (`CATALOG.md` §2):
 | `endpoint` | https URL | Required with `hosting: "publisher"`, absent with `self`. No credentials, no fragment. |
 | `scopes` | string[] | What the token may do (§6). Only the scopes listed are ever granted. |
 | `events` | string[] | The events the plugin wants (§5.1); each needs the read scope of its area. |
-| `actions` | Action[] | Buttons the suite shows (§5.2): `id`, `label` {en, de}, `placement`, optional `confirm` {en, de}. |
+| `actions` | Action[] | Buttons the suite shows (§5.2): `id`, `label` {en, de}, `placement`, optional `confirm` {en, de}, optional `fields` (§2.2). |
 | `cards` | Card[] | Panels the suite shows (§5.3): `id`, `title` {en, de}, `placement`. |
-| `settings` | Setting[] | Fields the admin fills in on install: `key`, `type` (`text`, `secret`, `select`, `boolean`, `url`), `label` {en, de}, `required`, `options` (select). |
+| `settings` | Setting[] | Fields the admin fills in on install: `key`, `type` (`text`, `secret`, `select`, `boolean`, `url`, `mapping`), `label` {en, de}, `required`, `options` (select), `target` (mapping, §2.1). |
 
 Ids (`actions[].id`, `cards[].id`, `settings[].key`) match `^[a-z][a-zA-Z0-9]{0,39}$` and are unique per list.
 
 **Placements** (where an action or card appears; the screen passes its entity): `workspace` (the start screen),
 `customers.customer`, `tickets.ticket`, `projects.project`, `projects.task`, `invoices.document`, `docs.record`,
 `pages.page`, `time.entry`.
+
+### 2.1 Mappings
+
+A setting of type `mapping` links values of the plugin to entities of the suite, for example the organizations of a
+remote management tool to customers. It needs `target` (in version 1 only `"customers"`), never `required`, and has
+its options come from the plugin: once installed, the suite asks the plugin for them with the message `options` (§5.4)
+and the admin picks a customer for each. Its value is an object `{ "<plugin value>": "<customer id>" }` (ids as
+decimal strings); values without a customer are left out. The suite accepts only customers of the installation's
+workspace and sends the mapping in `install` and `configure` like every other setting. A mapping is empty at install.
+
+### 2.2 Action fields
+
+An action may ask the member for up to 5 values before it runs: `fields` is a list of `key`
+(`^[a-z][a-zA-Z0-9]{0,39}$`, unique), `type` (`text`, `number`, `select`), `label` {en, de}, `required` and, for
+`select`, `options` [{`value`, `label` {en, de}}]. The suite shows a small form, checks the values (text at most 500
+characters, numbers decimal with at most 10^12 in magnitude, a select one of its options, unknown keys dropped) and
+sends them as `input` (§5.2); a missing required value or a bad one is refused with `400` before the plugin is called.
 
 ## 3. Transport and signatures
 
@@ -83,7 +100,7 @@ public (unless the server's `MARKETPLACE_ALLOW_PRIVATE_HOSTS=true`), and gives e
 }
 ```
 
-`type` is one of `install`, `configure`, `uninstall`, `ping`, `event`, `action`, `card`. Unknown fields MUST be
+`type` is one of `install`, `configure`, `uninstall`, `ping`, `event`, `action`, `card`, `options`. Unknown fields MUST be
 ignored by both sides (later minor revisions only add fields).
 
 ### 3.2 Answers
@@ -178,9 +195,13 @@ Sent when a member presses one of the plugin's actions; the suite waits for the 
   "placement": "tickets.ticket",
   "entity": { "type": "ticket", "id": "481" },
   "user": { "id": "3", "name": "Anna Berger", "lang": "de" },
-  "input": { }
+  "input": { "ticket": "T-1042", "hours": 1.5 },
+  "memberToken": "sxm_…"
 }
 ```
+
+`input` holds the checked values of the action's `fields` (§2.2), `{}` without fields. `memberToken` lets the plugin
+act **as the member who pressed the action** for the next five minutes (§6.3).
 
 Answer:
 
@@ -217,6 +238,20 @@ and nothing in them is evaluated. At most 50 blocks and 32 KB.
 | `divider` | – |
 
 Every `text`, `label`, `value` and cell is a string of at most 500 characters. Unknown block types are skipped.
+A card never carries a member token.
+
+### 5.4 `options`
+
+Sent when the admin opens the settings of an installed plugin with a `mapping` setting (§2.1). The suite caches the
+answer for ten minutes per installation, version and setting; the admin can ask again (*Reload list*).
+
+```json
+"data": { "setting": "organizations", "lang": "de" }
+```
+
+Answer: `{ "items": [ { "value": "17", "label": "Example Ltd" } ] }`, at most 2000 items; `value` and `label` are
+non-empty strings of at most 200 characters. Items with a value seen before are dropped (the first wins). An answer that
+does not match is refused (`502` to the admin).
 
 ## 6. The plugin's access to the suite
 
@@ -252,6 +287,15 @@ With the token, answers:
 ```
 
 `401` for a revoked or unknown token.
+
+### 6.3 Member tokens
+
+An `action` message carries a member token `sxm_…` (43 base64url characters after the prefix). Sent as
+`Authorization: Bearer sxm_…`, it acts as the member who pressed the action, for five minutes: its permissions are
+those **both** the member and the plugin's scopes grant (never more than either), its writes name the member in the
+activity log, and it ends early when the installation is disabled or removed. Only the workspace of the installation
+answers to it; a guest never gets one. The same rate limit as the installation's token applies. A plugin uses it for
+work that must be the member's own (a time entry booked as them) and keeps it no longer than the action needs.
 
 ## 7. Security rules (both sides)
 

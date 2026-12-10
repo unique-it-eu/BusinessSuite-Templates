@@ -4,7 +4,8 @@
 import crypto from 'node:crypto';
 
 export const SXP_VERSION = 1;
-export const MESSAGE_TYPES = ['install', 'configure', 'uninstall', 'ping', 'event', 'action', 'card'];
+export const MESSAGE_TYPES = ['install', 'configure', 'uninstall', 'ping', 'event', 'action', 'card', 'options'];
+export const MAX_OPTIONS = 2000;
 export const TOLERANCE_SECONDS = 300;
 export const MAX_BODY_BYTES = 256 * 1024;
 export const MAX_ANSWER_BYTES = 64 * 1024;
@@ -125,6 +126,18 @@ export function cardAnswerProblems(a) {
   return p;
 }
 
+/** The problems of an answer to `options` (PROTOCOL.md §5.4); a value listed twice is allowed (the suite keeps the first). */
+export function optionsAnswerProblems(a) {
+  if (!isObj(a) || !Array.isArray(a.items)) return ['items: a list'];
+  const p = [];
+  if (a.items.length > MAX_OPTIONS) p.push(`items: at most ${MAX_OPTIONS}`);
+  const text = (v) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= 200;
+  a.items.forEach((o, i) => {
+    if (!isObj(o) || !text(o.value) || !text(o.label)) p.push(`items[${i}]: a value and a label of 1 to 200 characters`);
+  });
+  return p;
+}
+
 /** Remembers deliveries for a day, so a retried delivery is answered as before (PROTOCOL.md §3). */
 export function memoryDeliveries({ max = 10_000 } = {}) {
   const seen = new Map();
@@ -143,7 +156,7 @@ const json = (status, body) => ({ status, body: JSON.stringify(body), headers: {
  * A framework-free handler of the protocol. `store` keeps installations: `get(id)` → { secret, … } | undefined,
  * `save(id, installation)`, `remove(id)`. The hooks answer the message's result (or throw to answer 500):
  * onInstall(msg) (after the installation was saved), onConfigure, onUninstall, onPing, onEvent, onAction → action
- * answer, onCard → card answer. Answers `(request: { headers, body }) => Promise<{ status, body, headers }>`.
+ * answer, onCard → card answer, onOptions → options answer (`{ items }`, for a `mapping` setting). Answers `(request: { headers, body }) => Promise<{ status, body, headers }>`.
  */
 export function createHandler({ store, deliveries = memoryDeliveries(), now = () => Date.now(), ...hooks }) {
   return async ({ headers, body }) => {
@@ -195,6 +208,12 @@ export function createHandler({ store, deliveries = memoryDeliveries(), now = ()
           const a = (await hooks.onAction?.(msg)) ?? {};
           const problems = actionAnswerProblems(a);
           answer = problems.length ? json(500, { error: `invalid action answer: ${problems[0]}` }) : json(200, a);
+          break;
+        }
+        case 'options': {
+          const o = (await hooks.onOptions?.(msg)) ?? { items: [] };
+          const problems = optionsAnswerProblems(o);
+          answer = problems.length ? json(500, { error: `invalid options: ${problems[0]}` }) : json(200, o);
           break;
         }
         case 'card': {

@@ -26,7 +26,9 @@ export const EVENTS = {
   'page.created': 'pages:read', 'page.updated': 'pages:read',
   'record.created': 'docs:read', 'record.updated': 'docs:read',
 };
-export const SETTING_TYPES = ['text', 'secret', 'select', 'boolean', 'url'];
+export const SETTING_TYPES = ['text', 'secret', 'select', 'boolean', 'url', 'mapping'];
+export const MAPPING_TARGETS = ['customers'];
+export const FIELD_TYPES = ['text', 'number', 'select'];
 
 export const ID_RE = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/;
 export const VERSION_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
@@ -107,6 +109,18 @@ export function pluginProblems(p, where = 'plugin') {
     texts(problems, `${where}.actions[${i}].label`, a.label, 40);
     texts(problems, `${where}.actions[${i}].confirm`, a.confirm, 200, { optional: true });
     if (!PLACEMENTS.includes(a.placement)) problems.push(`${where}.actions[${i}].placement: unknown`);
+    if (a.fields === undefined) return;
+    if (!Array.isArray(a.fields)) return void problems.push(`${where}.actions[${i}].fields: a list`);
+    if (a.fields.length > 5) problems.push(`${where}.actions[${i}].fields: at most 5`);
+    uniqueKeys(problems, `${where}.actions[${i}].fields`, a.fields, 'key');
+    a.fields.forEach((f, j) => {
+      const at = `${where}.actions[${i}].fields[${j}]`;
+      if (!isObj(f)) return void problems.push(`${at}: an object`);
+      texts(problems, `${at}.label`, f.label, 60);
+      if (!FIELD_TYPES.includes(f.type)) problems.push(`${at}.type: one of ${FIELD_TYPES.join(', ')}`);
+      if (f.required !== undefined && typeof f.required !== 'boolean') problems.push(`${at}.required: true or false`);
+      optionList(problems, `${at}.options`, f.options, f.type === 'select');
+    });
   });
   const cards = Array.isArray(p.cards) ? p.cards : [];
   uniqueKeys(problems, `${where}.cards`, cards, 'id');
@@ -122,15 +136,26 @@ export function pluginProblems(p, where = 'plugin') {
     texts(problems, `${where}.settings[${i}].label`, s.label, 60);
     if (!SETTING_TYPES.includes(s.type)) problems.push(`${where}.settings[${i}].type: one of ${SETTING_TYPES.join(', ')}`);
     if (s.required !== undefined && typeof s.required !== 'boolean') problems.push(`${where}.settings[${i}].required: true or false`);
-    if (s.type === 'select') {
-      if (!Array.isArray(s.options) || !s.options.length) problems.push(`${where}.settings[${i}].options: a list for a select`);
-      else s.options.forEach((o, j) => {
-        if (!isObj(o) || typeof o.value !== 'string' || !o.value) problems.push(`${where}.settings[${i}].options[${j}].value: missing`);
-        else texts(problems, `${where}.settings[${i}].options[${j}].label`, o.label, 60);
-      });
-    }
+    if (s.type === 'select') optionList(problems, `${where}.settings[${i}].options`, s.options, true);
+    if (s.type === 'mapping') {
+      if (!MAPPING_TARGETS.includes(s.target)) problems.push(`${where}.settings[${i}].target: one of ${MAPPING_TARGETS.join(', ')}`);
+      if (s.required === true) problems.push(`${where}.settings[${i}].required: a mapping cannot be required`);
+    } else if (s.target !== undefined) problems.push(`${where}.settings[${i}].target: only a mapping has a target`);
   });
   return problems;
+}
+
+/** The options of a select (a setting or an action's field): needed for a select, checked wherever given. */
+function optionList(problems, at, options, needed) {
+  if (options === undefined) {
+    if (needed) problems.push(`${at}: a list for a select`);
+    return;
+  }
+  if (!Array.isArray(options) || !options.length) return void problems.push(`${at}: a list for a select`);
+  options.forEach((o, j) => {
+    if (!isObj(o) || typeof o.value !== 'string' || !o.value) problems.push(`${at}[${j}].value: missing`);
+    else texts(problems, `${at}[${j}].label`, o.label, 60);
+  });
 }
 
 /** Text that may not appear in an icon (CATALOG.md §2). */
