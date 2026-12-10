@@ -38,7 +38,7 @@ tools/                    validate, build and sign the catalog (Node.js ≥ 22, 
 ```bash
 npm test                 # the tools' and the SDK's tests (node --test)
 npm run validate         # check every item
-npm run build            # validate and write dist/catalog.json and dist/items/<id>/<version>.json
+npm run build            # validate and write dist/catalog.json and the bundles dist/<id>_<version>.json
 npm run sign             # sign dist/catalog.json with CATALOG_SIGNING_KEY → dist/catalog.json.sig
 npm run keygen           # a new Ed25519 key pair for the catalog (keep the private key secret)
 ```
@@ -48,4 +48,5 @@ the release `catalog-<sequence>`; the suite reads `releases/latest/download/cata
 
 ## Licence
 
-To be decided (see the suite's plan, decision D27). Until then all rights are reserved by Unique IT e.U.
+The code (`tools/`, `sdk/`, `examples/`, `fixtures/`) is licensed under the [MIT licence](LICENSE); the items' content
+and the protocol and catalog documents under [CC BY 4.0](LICENSE-CONTENT.md).

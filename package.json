@@ -1,0 +1,17 @@
+{
+  "name": "businesssuite-templates",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "The public catalog of the Business Suite marketplace and the Suite Extension Protocol (SXP)",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node tools/cli.mjs validate",
+    "build": "node tools/cli.mjs build",
+    "sign": "node tools/cli.mjs sign",
+    "keygen": "node tools/cli.mjs keygen",
+    "hello": "node examples/hello-plugin/server.mjs"
+  }
+}

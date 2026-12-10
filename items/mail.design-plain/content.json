@@ -1,0 +1,25 @@
+{
+ "name": {
+  "en": "Plain",
+  "de": "Schlicht"
+ },
+ "spec": {
+  "width": 600,
+  "colors": {
+   "background": "#ffffff",
+   "surface": "#ffffff",
+   "border": "#e5e7eb"
+  },
+  "font": {
+   "stack": "arial",
+   "size": 15,
+   "lineHeight": 22
+  },
+  "header": {
+   "style": "plain",
+   "logo": "left",
+   "showName": true
+  },
+  "corners": 0
+ }
+}

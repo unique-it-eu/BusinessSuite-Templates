@@ -1,0 +1,13 @@
+{
+  "id": "integrations.ninjaone",
+  "type": "integration",
+  "version": "1.0.0",
+  "name": { "en": "NinjaOne", "de": "NinjaOne" },
+  "summary": { "en": "Devices of NinjaOne in the IT documentation and on tickets", "de": "Geräte aus NinjaOne in der IT-Dokumentation und an Tickets" },
+  "description": { "en": "Built into the suite. Installing it switches the NinjaOne integration on and opens its connection.", "de": "In die Suite eingebaut. Die Installation schaltet die NinjaOne-Integration ein und öffnet ihre Verbindung." },
+  "category": "integrations",
+  "publisher": { "name": "Unique IT" },
+  "icon": "icon.svg",
+  "changes": { "1.0.0": { "en": "First version", "de": "Erste Version" } },
+  "integration": { "builtin": "ninjaone" }
+}

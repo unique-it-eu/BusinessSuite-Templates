@@ -1,0 +1,13 @@
+{
+  "id": "projects.m365-onboarding",
+  "type": "template",
+  "version": "1.0.0",
+  "name": { "en": "Microsoft 365 onboarding", "de": "Microsoft-365-Einführung" },
+  "summary": { "en": "A project plan to move a small business to Microsoft 365, with durations and dependencies", "de": "Ein Projektplan für die Umstellung eines kleinen Unternehmens auf Microsoft 365, mit Dauern und Abhängigkeiten" },
+  "category": "projects",
+  "publisher": { "name": "Unique IT" },
+  "icon": "icon.svg",
+  "requires": { "modules": ["projects"] },
+  "changes": { "1.0.0": { "en": "First version", "de": "Erste Version" } },
+  "template": { "target": "projects.project", "content": "content.json" }
+}

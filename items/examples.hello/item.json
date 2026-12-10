@@ -1,0 +1,28 @@
+{
+  "id": "examples.hello",
+  "type": "plugin",
+  "version": "1.0.0",
+  "name": { "en": "Hello plugin", "de": "Hallo-Plugin" },
+  "summary": { "en": "The example of the Suite Extension Protocol: an action and a card on customers", "de": "Das Beispiel des Suite Extension Protocol: eine Aktion und eine Karte bei Kunden" },
+  "description": { "en": "Run it yourself from examples/hello-plugin of this repository and enter its address on install.", "de": "Selbst aus examples/hello-plugin dieses Repositorys starten und bei der Installation seine Adresse eingeben." },
+  "category": "productivity",
+  "publisher": { "name": "Unique IT" },
+  "icon": "icon.svg",
+  "requires": { "modules": [] },
+  "changes": { "1.0.0": { "en": "First version", "de": "Erste Version" } },
+  "plugin": {
+    "protocol": 1,
+    "hosting": "self",
+    "scopes": ["customers:read"],
+    "events": ["customer.created"],
+    "actions": [
+      { "id": "greet", "label": { "en": "Say hello", "de": "Hallo sagen" }, "placement": "customers.customer" }
+    ],
+    "cards": [
+      { "id": "summary", "title": { "en": "Hello plugin", "de": "Hallo-Plugin" }, "placement": "customers.customer" }
+    ],
+    "settings": [
+      { "key": "verify", "type": "boolean", "label": { "en": "Check the token on install", "de": "Token bei der Installation prüfen" } }
+    ]
+  }
+}
