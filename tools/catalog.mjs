@@ -12,7 +12,7 @@ export const TYPES = ['template', 'integration', 'plugin'];
 export const CATEGORIES = ['operations', 'sales', 'finance', 'projects', 'support', 'documentation', 'communication', 'integrations', 'productivity'];
 export const SUITE_MODULES = ['projects', 'pages', 'docs', 'tickets', 'invoices', 'time'];
 export const TARGETS = ['pages.page', 'pages.database', 'projects.project', 'mail.design', 'mail.text', 'invoices.pdf', 'docs.ports', 'tickets.reply'];
-export const BUILTINS = ['m365', 'ninjaone', 'weclapp', 'onepassword', 'requesty', 'nuntly'];
+export const BUILTINS = ['ninjaone', 'weclapp', 'onepassword', 'requesty', 'nuntly'];
 export const PLACEMENTS = ['workspace', 'customers.customer', 'tickets.ticket', 'projects.project', 'projects.task', 'invoices.document', 'docs.record', 'pages.page', 'time.entry'];
 export const SCOPES = ['customers', 'tickets', 'projects', 'time', 'invoices', 'pages', 'docs'].flatMap((a) => [`${a}:read`, `${a}:write`]).concat('members:read');
 /** event → the read scope it needs (PROTOCOL.md §5.1) */

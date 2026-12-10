@@ -102,6 +102,7 @@ test('integrations are built in or speak the protocol', () => {
   const i = (over) => check(base({ type: 'integration', template: undefined, ...over })).join('\n');
   assert.equal(i({ integration: { builtin: 'ninjaone' } }), '');
   assert.match(i({ integration: { builtin: 'sap' } }), /integration\.builtin/);
+  assert.match(i({ integration: { builtin: 'm365' } }), /integration\.builtin/);
   assert.equal(i({ plugin: plugin() }), '');
   assert.match(i({}), /either/);
   assert.match(i({ integration: { builtin: 'ninjaone' }, plugin: plugin() }), /either/);
@@ -161,9 +162,9 @@ test('the catalog is built deterministically and its signature verifies', () => 
   assert.equal(index.items[0].sha256, sha256(a.bundles['pages.sample_1.0.0.json']));
   assert.equal(index.items[0].target, 'pages.page');
   assert.deepEqual(index.items[0].requires, { modules: [] });
-  const plug = buildCatalog([{ item: base({ id: 'a.plugin', type: 'plugin', template: undefined, plugin: plugin() }), files: {} }, { item: base({ id: 'a.builtin', type: 'integration', template: undefined, integration: { builtin: 'm365' } }), files: {} }], meta);
+  const plug = buildCatalog([{ item: base({ id: 'a.plugin', type: 'plugin', template: undefined, plugin: plugin() }), files: {} }, { item: base({ id: 'a.builtin', type: 'integration', template: undefined, integration: { builtin: 'weclapp' } }), files: {} }], meta);
   const ids = JSON.parse(plug.index).items.map((i) => [i.id, i.scopes ?? i.builtin]);
-  assert.deepEqual(ids, [['a.builtin', 'm365'], ['a.plugin', ['customers:read']]]);
+  assert.deepEqual(ids, [['a.builtin', 'weclapp'], ['a.plugin', ['customers:read']]]);
 
   const keys = generateKeys();
   const sig = signCatalog(a.index, keys.privateKey);

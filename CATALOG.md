@@ -61,8 +61,9 @@ content with the same rules as its own writers on install (a template that fails
 
 ## 4. Built-in integrations
 
-`integration.builtin` names an integration the suite has: `m365`, `ninjaone`, `weclapp`, `onepassword`, `requesty`,
-`nuntly`. Installing it switches its modules on and opens its setup screen; the catalog item only carries the texts,
+`integration.builtin` names an integration the suite has: `ninjaone`, `weclapp`, `onepassword`, `requesty`, `nuntly`.
+Microsoft 365 is not offered here: it is part of the suite itself (sign-in, mailboxes, the IT documentation's tenant
+scanner) and is set up in the global settings only. Installing it switches its modules on and opens its setup screen; the catalog item only carries the texts,
 the icon and the category. A built-in key the suite does not know is shown as *needs a newer suite*.
 
 ## 5. The built catalog
