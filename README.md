@@ -30,6 +30,7 @@ items/<id>/item.json      the manifest of one item (id, type, version, names, �
 items/<id>/…              its files: the template's content, its icon
 sdk/sxp.mjs               a dependency-free helper for plugin authors (verify requests, build answers)
 examples/hello-plugin/    a complete plugin speaking SXP v1, used by the tests
+plugins/<name>/           the source of plugins published here, each its own service (plugins/ninjaone)
 tools/                    validate, build and sign the catalog (Node.js ≥ 22, no dependencies)
 ```
 

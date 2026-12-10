@@ -1,0 +1,15 @@
+# The NinjaOne plugin next to (or apart from) the suite. Put a TLS proxy in front: PUBLIC_URL must be https.
+services:
+  ninjaone:
+    image: ghcr.io/unique-it-eu/businesssuite-ninjaone:latest
+    restart: unless-stopped
+    environment:
+      PLUGIN_KEY: ${PLUGIN_KEY:?at least 32 random characters, keep them secret}
+      PUBLIC_URL: ${PUBLIC_URL:?the https address of this plugin}
+      TIME_ZONE: ${TIME_ZONE:-UTC}
+    volumes:
+      - ninjaone-data:/data
+    ports:
+      - "3910:3910"
+volumes:
+  ninjaone-data:
