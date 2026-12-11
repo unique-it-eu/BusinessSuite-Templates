@@ -179,6 +179,18 @@ export function openStore(file, key) {
         installation, installation);
       return new Set(ids.map((r) => Number(r.id)));
     },
+    /**
+     * The time the suite's built-in integration posted or imported before the move (install `data.import`): kept as
+     * done postings, so their cards show them and their log entries are never imported again. Answers how many were new.
+     */
+    adoptPostings(installation, rows) {
+      let added = 0;
+      for (const r of rows) {
+        added += run(`INSERT INTO postings (installation, entry_id, user_id, ticket_id, seconds, origin, posted_at, log_entry_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+          ON CONFLICT DO NOTHING`, installation, r.entryId, r.userId, r.ticketId, r.seconds, r.origin, r.postedAt, r.logEntryId).changes;
+      }
+      return added;
+    },
     /** Reserves a log entry's import; false when it was imported before. */
     reserveImport: (installation, logEntryId) => run('INSERT INTO imported (installation, log_entry_id) VALUES (?, ?) ON CONFLICT DO NOTHING', installation, logEntryId).changes > 0,
     releaseImport: (installation, logEntryId) => void run('DELETE FROM imported WHERE installation = ? AND log_entry_id = ? AND entry_id IS NULL', installation, logEntryId),

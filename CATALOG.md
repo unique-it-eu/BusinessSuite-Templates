@@ -66,6 +66,11 @@ Microsoft 365 is not offered here: it is part of the suite itself (sign-in, mail
 scanner) and is set up in the global settings only. Installing it switches its modules on and opens its setup screen; the catalog item only carries the texts,
 the icon and the category. A built-in key the suite does not know is shown as *needs a newer suite*.
 
+A built-in integration may become a plugin: a new version of the same item drops `integration.builtin`, takes
+`type: "plugin"` and the plugin's manifest, and keeps its source under `plugins/<name>/` (NinjaOne, version 2.0.0, from
+`plugins/ninjaone/`). A workspace with the built-in integration does not update it; it moves it to the plugin
+(`PROTOCOL.md` §4.1).
+
 ## 5. The built catalog
 
 `npm run build` validates every item and writes:

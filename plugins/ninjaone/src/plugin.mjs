@@ -9,6 +9,32 @@ import { cardsByDevice, deviceHost, isMachine, parseDevice, softwareByDevice } f
 import { duration, textsOf } from './texts.mjs';
 
 export const RECORD_MODES = ['inbox', 'update', 'create'];
+/** The most postings a move hands over (the suite sends at most 2,000). */
+export const MAX_MOVED_POSTINGS = 5000;
+
+const DIGITS = /^\d{1,15}$/;
+const isCount = (v, min) => Number.isSafeInteger(v) && v >= min;
+
+/**
+ * The postings of the suite's built-in integration in `data.import` of `install`: `postings` as rows
+ * `[entry id, user id, ticket id, seconds, log entry id | null, 'posted' | 'imported', posted at]`; a row that does not
+ * fit is left out.
+ */
+export function movedPostings(data) {
+  const rows = data && typeof data === 'object' && Array.isArray(data.postings) ? data.postings.slice(0, MAX_MOVED_POSTINGS) : [];
+  const out = [];
+  for (const r of rows) {
+    if (!Array.isArray(r) || r.length !== 7) continue;
+    const [entryId, userId, ticketId, seconds, logEntryId, origin, postedAt] = r;
+    if (!DIGITS.test(String(entryId)) || !DIGITS.test(String(userId)) || !isCount(ticketId, 1) || !isCount(seconds, 0)) continue;
+    if (logEntryId !== null && !isCount(logEntryId, 1)) continue;
+    if (origin !== 'posted' && origin !== 'imported') continue;
+    if (typeof postedAt !== 'string' || Number.isNaN(Date.parse(postedAt)) || postedAt.length > 40) continue;
+    out.push({ entryId: String(entryId), userId: String(userId), ticketId, seconds, logEntryId, origin, postedAt });
+  }
+  return out;
+}
+
 /** The suite takes at most 500 hosts per import. */
 const CHUNK = 500;
 const DAY_MS = 24 * 3600_000;
@@ -458,6 +484,9 @@ export function ninjaPlugin({ store, fetchFn = fetch, publicUrl = '', now = () =
     if (msg.type === 'install') {
       const me = await suiteApi(inst, 'GET', '/api/sxp/v1/installation', undefined, fetchFn);
       if (me?.installation !== msg.installation) throw new Error('the token belongs to another installation');
+      // a move from the suite's built-in integration hands over the time it posted (PROTOCOL.md §4.1 `import`)
+      const moved = movedPostings(msg.data?.import);
+      if (moved.length) log(`installation ${inst.id}: took over ${store.adoptPostings(inst.id, moved)} postings of the built-in integration`);
     }
     if (appOf(inst.settings)) {
       tokenCache.delete(inst.id);

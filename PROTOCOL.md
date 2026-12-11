@@ -51,7 +51,8 @@ remote management tool to customers. It needs `target` (in version 1 only `"cust
 its options come from the plugin: once installed, the suite asks the plugin for them with the message `options` (§5.4)
 and the admin picks a customer for each. Its value is an object `{ "<plugin value>": "<customer id>" }` (ids as
 decimal strings); values without a customer are left out. The suite accepts only customers of the installation's
-workspace and sends the mapping in `install` and `configure` like every other setting. A mapping is empty at install.
+workspace and sends the mapping in `install` and `configure` like every other setting. A mapping is empty at install
+unless the installation moves a built-in integration (§4.1).
 
 ### 2.2 Action fields
 
@@ -131,6 +132,15 @@ knew before, so install is **trust on first use**. A plugin SHOULD confirm the i
 `GET {apiBase}/api/sxp/v1/installation` and the token (§6.2): that answer proves that the suite at `apiBase` issued the
 token. A plugin MAY refuse `apiBase` hosts it does not serve. A `2xx` answer makes the installation active; any other
 answer (or none) aborts it and the suite revokes the token.
+
+**Moving a built-in integration.** When an item that was a built-in integration of the suite becomes a plugin (its
+`integration.builtin` replaced by `plugin` in a new version), an admin moves the workspace's integration to it. The
+suite then sends an ordinary `install` whose `settings` are proposed from the integration (a `mapping` may be filled
+already; secrets are typed again, a stored secret never leaves the suite) and which carries **`data.import`** once: an
+object whose shape the item's plugin defines and documents (at most what fits the 256 KB of a message), for example the
+records the integration kept that the plugin must know. A plugin ignores an `import` it does not know. Only after the
+plugin's `2xx` does the suite hand the integration's data to the installation and remove the integration; a refused
+install leaves the integration as it was.
 
 ### 4.2 `configure`
 
